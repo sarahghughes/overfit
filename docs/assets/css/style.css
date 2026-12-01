@@ -334,3 +334,9 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
   .case-step { flex-basis: 100%; }
   .placeholder.tall { height: 220px; }
 }
+
+/* ---------- about page key ---------- */
+.key-list { margin: 8px 0 24px; }
+.key-list li { justify-content: flex-start; align-items: baseline; gap: 20px; }
+.key-list li .mark { flex: 0 0 110px; }
+.key-list li span:last-child { font-family: var(--sans); font-size: 17px; color: var(--ink); }
