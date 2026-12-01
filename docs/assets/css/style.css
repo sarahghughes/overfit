@@ -346,3 +346,18 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .sub-head { margin: 40px 0 12px; font-size: 20px; }
 .case-content > .sub-head:first-child { margin-top: 0; }
 .sub-head .mark-num { font-family: var(--mono); margin-right: 6px; }
+
+/* ---------- reflection page table ---------- */
+.table-wrap { overflow-x: auto; margin: 0 0 24px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 16px; }
+.compare th {
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.compare td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+.compare td:not(:first-child), .compare th:not(:first-child) { width: 120px; }
