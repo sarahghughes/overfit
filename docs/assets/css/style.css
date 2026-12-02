@@ -375,3 +375,7 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 
 /* ---------- tall screenshots, like TikToks ---------- */
 figure img.portrait { display: block; width: 100%; max-width: 340px; height: auto; border: 1px solid var(--rule); }
+
+/* ---------- about page key, match the home page highlights ---------- */
+.key-list li { display: grid; grid-template-columns: 120px 1fr; }
+.key-list li .mark { justify-self: start; font-family: var(--sans); font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: 0; text-transform: none; }
