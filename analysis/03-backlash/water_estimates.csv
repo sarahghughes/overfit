@@ -1,5 +1,5 @@
 label,ml_per_prompt,counts,source
 "Viral claim (2024 email estimate)",519,"cooling plus power-plant water","Washington Post with UC Riverside researchers, Sept 2024: about 519 mL for a 100-word email written by GPT-4"
-"Researcher's revised total",15,"cooling plus power-plant water","Shaolei Ren (UC Riverside), revised GPT-4 estimate reported in The Atlantic, Aug 2026"
+"Researcher's revised total",15,"cooling plus power-plant water","Shaolei Ren (UC Riverside), revised GPT-4 estimate, shared with Andy Masley (Substack, May 27, 2026) and reported by Forbes and The Atlantic, July 2026"
 "Researcher's revised cooling only",5,"on-site cooling only","Shaolei Ren, same revision, on-site cooling share"
 "OpenAI's stated figure",0.32,"on-site cooling only","Sam Altman, June 2025: about 0.000085 gallons per average ChatGPT query (no published method)"
