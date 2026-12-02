@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overfit case 03 carousel</title>
+<style>
+  @font-face { font-family: "JB"; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "JB"; src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root {
+    --bg: #F7F6F3; --ink: #1A1A1A; --soft: #4A4A4A; --muted: #6B6B6B; --rule: #D8D6D0;
+    --blue: #A9CBEB; --red: #B8473B;
+    --sans: "Inter", "Helvetica Neue", Arial, sans-serif; --mono: "JB", "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ccc; font-family: var(--sans); color: var(--ink); }
+  .slide {
+    width: 1080px; height: 1350px; background: var(--bg); position: relative;
+    padding: 110px 96px 96px; display: flex; flex-direction: column; margin: 0 0 40px;
+  }
+  .kicker { font-family: var(--mono); font-weight: 700; font-size: 30px; letter-spacing: 0.08em; margin: 0 0 56px; }
+  .kicker .mark { padding: 0 8px; background: linear-gradient(transparent 50%, var(--blue) 50%); }
+  h1 { font-size: 104px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 48px; }
+  h2 { font-size: 72px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 56px; }
+  p { font-size: 40px; line-height: 1.4; margin: 0 0 32px; color: var(--soft); }
+  p strong { color: var(--ink); }
+  .foot {
+    margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+    border-top: 2px solid var(--rule); padding-top: 32px;
+    font-family: var(--mono); font-weight: 500; font-size: 26px; color: var(--muted);
+  }
+  .foot b { color: var(--ink); font-weight: 700; }
+  .hl { padding: 0 6px; background: linear-gradient(transparent 30%, var(--blue) 30%, var(--blue) 90%, transparent 90%); color: var(--ink); }
+
+  /* equation slide */
+  .eq { margin: 0; }
+  .eq .row { display: flex; align-items: baseline; gap: 28px; padding: 30px 0; border-bottom: 2px solid var(--rule); }
+  .eq .op { font-family: var(--mono); font-weight: 700; font-size: 64px; width: 60px; color: var(--muted); }
+  .eq .num { font-weight: 800; font-size: 76px; letter-spacing: -0.02em; min-width: 470px; white-space: nowrap; }
+  .eq .what { font-size: 32px; line-height: 1.3; color: var(--soft); }
+  .eq .row.total .num { color: var(--red); }
+  .eq .row.total { border-bottom: 4px solid var(--ink); }
+  .note { margin-top: 56px; font-size: 44px; font-weight: 700; color: var(--ink); }
+
+  /* problems slide */
+  .prob { padding: 30px 0; border-bottom: 2px solid var(--rule); }
+  .prob:first-of-type { border-top: 2px solid var(--rule); }
+  .prob .n { font-family: var(--mono); font-weight: 700; font-size: 28px; color: var(--muted); display: block; margin-bottom: 10px; }
+  .prob .t { font-size: 46px; font-weight: 800; line-height: 1.15; display: block; margin-bottom: 12px; }
+  .prob .d { font-size: 34px; line-height: 1.38; color: var(--soft); display: block; }
+
+  /* bars slide */
+  .bars { margin: 0 0 24px; }
+  .bar { margin-bottom: 24px; }
+  .bar .lab { font-size: 32px; color: var(--soft); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .bar .lab b { color: var(--ink); font-size: 38px; }
+  .bar .track { height: 46px; background: transparent; border-bottom: 2px solid var(--rule); }
+  .bar .fill { height: 46px; background: var(--soft); border-radius: 0 6px 6px 0; }
+  .bar.viral .fill { background: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- 1. hook -->
+<section class="slide" id="s1">
+  <p class="kicker"><span class="mark">AI WATER CHECK</span></p>
+  <h1>Does ChatGPT really use 39 million gallons of water a day?</h1>
+  <p>A TikTok with over 20 million views says it does, and I've heard people at Bates repeat it.</p>
+  <p><strong>So I traced where the number actually comes from.</strong></p>
+  <div class="foot"><span><b>OVERFIT</b> · case files on AI claims</span><span>swipe →</span></div>
+</section>
+
+<!-- 2. how it was made -->
+<section class="slide" id="s2">
+  <p class="kicker"><span class="mark">HOW THE NUMBER WAS MADE</span></p>
+  <h2>It's two old numbers multiplied together.</h2>
+  <div class="eq">
+    <div class="row"><span class="op"></span><span class="num">519 mL</span><span class="what">water for one 100-word email, a 2024 estimate</span></div>
+    <div class="row"><span class="op">×</span><span class="num">285 million</span><span class="what">responses a day, an old usage count</span></div>
+    <div class="row total"><span class="op">=</span><span class="num">39 million</span><span class="what">gallons a day</span></div>
+  </div>
+  <p class="note">The math checks out. The inputs don't.</p>
+  <div class="foot"><span><b>OVERFIT</b> · 2 of 5</span><span>swipe →</span></div>
+</section>
+
+<!-- 3. problems -->
+<section class="slide" id="s3">
+  <p class="kicker"><span class="mark">WHAT'S WRONG WITH IT</span></p>
+  <div class="prob"><span class="n">01</span><span class="t">The 519 mL is outdated.</span><span class="d">The researcher behind it has since revised it to about 15 mL per prompt.</span></div>
+  <div class="prob"><span class="n">02</span><span class="t">It isn't just cooling.</span><span class="d">The TikTok says the water cools servers. The original estimate also counted water used at power plants. Cooling alone is closer to 5 mL.</span></div>
+  <div class="prob"><span class="n">03</span><span class="t">It mixes old numbers.</span><span class="d">Way more people use ChatGPT now, but each prompt uses way less water than the 2024 estimate.</span></div>
+  <div class="foot"><span><b>OVERFIT</b> · 3 of 5</span><span>swipe →</span></div>
+</section>
+
+<!-- 4. newer numbers -->
+<section class="slide" id="s4">
+  <p class="kicker"><span class="mark">PLUG IN NEWER NUMBERS</span></p>
+  <h2 style="margin-bottom:40px">Gallons a day, with 2.5 billion prompts</h2>
+  <div class="bars">
+    <div class="bar viral"><div class="lab"><span>What the TikTok said</span><b>39.1M</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="lab"><span>Revised, cooling + power plants</span><b>9.9M</b></div><div class="track"><div class="fill" style="width:25.3%"></div></div></div>
+    <div class="bar"><div class="lab"><span>Revised, cooling only</span><b>3.3M</b></div><div class="track"><div class="fill" style="width:8.4%"></div></div></div>
+    <div class="bar"><div class="lab"><span>OpenAI's own number</span><b>0.2M</b></div><div class="track"><div class="fill" style="width:0.6%; min-width:6px"></div></div></div>
+  </div>
+  <p style="font-size:36px;margin-bottom:20px">So somewhere around <strong>0.2 to 10 million</strong>, depending on what you count and whose numbers you trust.</p>
+  <p style="font-size:36px;margin-bottom:0">For scale, the US uses about <strong>322 billion</strong> gallons of water a day.</p>
+  <div class="foot"><span><b>OVERFIT</b> · 4 of 5</span><span>swipe →</span></div>
+</section>
+
+<!-- 5. so what -->
+<section class="slide" id="s5">
+  <p class="kicker"><span class="mark">SO IS IT ALL FAKE?</span></p>
+  <h2>No. But this number is the wrong one to worry about.</h2>
+  <p>Data centers can <span class="hl">strain water where they're built</span>, especially in dry places. That's a real local fight worth paying attention to.</p>
+  <p>Your one prompt isn't draining a bottle. And the viral video was selling an "eco" AI app.</p>
+  <p><strong>Sources and full math at the link in my bio.</strong></p>
+  <div class="foot"><span><b>OVERFIT</b> · 5 of 5</span><span>sarahghughes.github.io/overfit</span></div>
+</section>
+
+</body>
+</html>

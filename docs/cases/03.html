@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Case 03: [short claim] | Overfit</title>
-  <meta name="description" content="[One sentence on what this case checks and what I found.]">
+  <title>Case 03: "39 million gallons a day" | Overfit</title>
+  <meta name="description" content="A TikTok with over 20 million views says ChatGPT uses 39 million gallons of water a day. That number is two old estimates multiplied together. Newer numbers put it at about 0.2 to 10 million.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,16 +31,13 @@
   <section class="case-hero wrap">
     <p class="case-label"><span class="mark-num backlash">Case 03</span></p>
     <p class="case-kind"><span class="mark backlash">Backlash</span>, about AI and the planet</p>
-    <h1>[The claim, in plain words]</h1>
+    <h1>A viral TikTok says ChatGPT uses 39 million gallons of water a day. That's two old numbers multiplied together.</h1>
 
-    <!-- Keep only the criteria this case covers. Delete the others. -->
     <ul class="criteria" aria-label="Which parts of the assignment this case covers">
-      <li>Visual BS busting</li>
-      <li>BS busting with R</li>
       <li>Public BS busting</li>
     </ul>
 
-    <p class="verdict-line"><span class="verdict-tag">Verdict</span> [One line. Bull, partly true, or actually holds up.]</p>
+    <p class="verdict-line"><span class="verdict-tag">Verdict</span> Bull. Newer estimates put it at about 0.2 to 10 million gallons a day, depending on what you count.</p>
   </section>
 
   <!-- ========== 1. THE ORIGINAL ========== -->
@@ -49,10 +46,11 @@
       <h2 class="case-step"><span>01</span> The original</h2>
       <div class="case-content">
         <figure>
-          <div class="placeholder tall" role="img" aria-label="Placeholder for a screenshot of the original claim">[screenshot of the original]</div>
-          <figcaption>[Who posted it, where, and when.] <a href="#">[Link to the original]</a></figcaption>
+          <div class="placeholder tall" role="img" aria-label="Placeholder for a screenshot of the TikTok">[screenshot of the TikTok at the 39 million gallons caption]</div>
+          <figcaption>Sally (@sally.ecogpt), TikTok, posted May 25, 2026. <a href="https://www.tiktok.com/@sally.ecogpt/video/7643850641806232845">Watch the original</a></figcaption>
         </figure>
-        <p>[What the claim says, in a sentence or two. Describe it fairly, the way the person who posted it would.]</p>
+        <p>In a 46-second TikTok, the creator holds up a jar of muddy water and offers it to the viewer, saying this is the water we'll have left. She says ChatGPT uses 39 million gallons of water every day to cool its data centers, and that no one is talking about it. The video ends by promoting an app called EcoGPT, which she says uses 10 times less water and power and plants trees as you use it.</p>
+        <p>I first heard this claim in person. On September 16, a friend repeated an AI water stat to me, and I logged it in my Bull Inventory for this class. [Quote the exact wording from your inventory entry.]</p>
       </div>
     </div>
   </section>
@@ -62,8 +60,9 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>02</span> Why it's worth calling out</h2>
       <div class="case-content">
-        <p>[How far it spread, who it reaches, and what harm it could do if people believe it.]</p>
-        <p>[How I spotted it in the wild this semester.]</p>
+        <p>The video has over 20 million views, about 2.1 million likes and about 1.4 million shares. It's the kind of number that sticks, and people repeat it, like my friend did.</p>
+        <p>It does harm in two directions. It makes people feel guilty about each prompt they send, which isn't where the real problem is. And it gives AI companies an easy way to wave off every water concern as fake, which hurts the communities where data centers really do strain local water supplies.</p>
+        <p>It's also selling something. The video uses a scary, made-up-sounding number to push an "eco" AI app, and it gives no source for the app's own 10 times claim.</p>
       </div>
     </div>
   </section>
@@ -73,11 +72,12 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>03</span> What's off about it</h2>
       <div class="case-content">
-        <p>[The specific problems. Bad axis, cherry-picked dates, missing context, wrong math, and so on.]</p>
-        <ul>
-          <li>[Problem one]</li>
-          <li>[Problem two]</li>
-        </ul>
+        <p><strong>Where 39 million comes from.</strong> The same figure shows up across the internet, and the math behind it is spelled out in a water-industry article that credits Business Energy UK and the Washington Post. It takes 519 mL of water for one 100-word email written by ChatGPT and multiplies it by 285 million responses a day. That's about 148 million liters, or 39 million gallons. The math is right. The two numbers going into it are the problem.</p>
+        <p><strong>The 519 mL is outdated.</strong> It comes from a 2024 Washington Post analysis with researchers at UC Riverside. Shaolei Ren, the researcher behind it, has since revised his estimate to about 15 mL for a GPT-4 prompt, with only about 5 mL of that being on-site cooling.</p>
+        <p><strong>It isn't just cooling.</strong> The TikTok says the water is used for cooling. But the 519 mL estimate also counted water used at power plants to make the electricity. Cooling alone was always a much smaller piece.</p>
+        <p><strong>It mixes old numbers.</strong> The 285 million responses a day is an old usage count. OpenAI now says ChatGPT gets over 2.5 billion prompts a day. Using the old per-prompt number with the new count would give an even scarier total, but that would be just as wrong, because each prompt uses much less water than the 2024 estimate assumed.</p>
+        <p><strong>The muddy jar is a prop.</strong> Water used to cool data centers mostly evaporates or gets sent back out. It doesn't come back through your tap brown. The jar makes the claim feel physical, but it doesn't show anything real.</p>
+        <p><strong>"No one is talking about it" is false.</strong> AI's water use is one of the most argued-about AI topics there is.</p>
       </div>
     </div>
   </section>
@@ -88,10 +88,22 @@
       <h2 class="case-step"><span>04</span> The honest version</h2>
       <div class="case-content">
         <figure>
-          <div class="placeholder tall" role="img" aria-label="Placeholder for my refutation">[my better chart, or the public post I made]</div>
-          <figcaption>[What this shows and where the data came from.]</figcaption>
+          <img src="../assets/img/case03_water_estimates.png" alt="Bar chart of ChatGPT's daily water use in gallons. The TikTok's figure is 39.1 million. Using OpenAI's count of 2.5 billion prompts a day, the researcher's revised estimate is 9.9 million including power plants and 3.3 million for cooling only, and OpenAI's own figure works out to about 211,000.">
+          <figcaption>The same math with newer per-prompt estimates and OpenAI's latest prompt count. Made in R, <a href="https://github.com/sarahghughes/overfit/tree/main/analysis/03-backlash">code here</a>.</figcaption>
         </figure>
-        <p>[Walk through what the honest version shows and how it compares to the original.]</p>
+        <p>Redoing the math with newer numbers gives somewhere around 0.2 to 10 million gallons a day. The low end uses OpenAI's own figure, which only counts cooling and comes with no published method. The high end uses the researcher's revised estimate, which counts power plants too. I'm showing a range on purpose, because even careful estimates disagree a lot.</p>
+        <p>For scale, the US uses about 322 billion gallons of water a day. Even the high end is about 0.003% of that.</p>
+        <p>That doesn't mean AI's water use is nothing. It means the real question is local. A big data center in a dry area can be a real problem for the town around it, and a national per-prompt number can't tell you that.</p>
+
+        <h3 class="sub-head">The public refutation</h3>
+        <p>I made a five-slide Instagram post for Bates students, since that's where I heard the claim. It walks through how the 39 million was made, what's wrong with it, and what the newer numbers say, then points to this page for sources.</p>
+        <div class="slide-grid">
+          <a href="../assets/img/case03_slide1.png"><img src="../assets/img/case03_slide1.png" alt="Slide 1. Does ChatGPT really use 39 million gallons of water a day? A TikTok with over 20 million views says it does, and I've heard people at Bates repeat it."></a>
+          <a href="../assets/img/case03_slide2.png"><img src="../assets/img/case03_slide2.png" alt="Slide 2. It's two old numbers multiplied together. 519 mL for one 100-word email, times 285 million responses a day, equals 39 million gallons a day. The math checks out. The inputs don't."></a>
+          <a href="../assets/img/case03_slide3.png"><img src="../assets/img/case03_slide3.png" alt="Slide 3. What's wrong with it. The 519 mL is outdated. It isn't just cooling. It mixes old numbers."></a>
+          <a href="../assets/img/case03_slide4.png"><img src="../assets/img/case03_slide4.png" alt="Slide 4. Gallons a day with 2.5 billion prompts. The TikTok said 39.1 million. Revised estimates give 9.9 million and 3.3 million. OpenAI's number gives 0.2 million."></a>
+          <a href="../assets/img/case03_slide5.png"><img src="../assets/img/case03_slide5.png" alt="Slide 5. No, it's not all fake, but this number is the wrong one to worry about. Data centers can strain water where they're built."></a>
+        </div>
       </div>
     </div>
   </section>
@@ -101,20 +113,38 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>05</span> How I did it</h2>
       <div class="case-content">
-        <p class="technique"><span class="verdict-tag">Technique</span> [Name of the refutation technique from class]</p>
-        <p>[Why I picked this technique for this claim and this audience, and how it ties to class readings or discussions. Cite Bergstrom and West where it fits.]</p>
+        <p class="technique"><span class="verdict-tag">Technique</span> Tracing the number back to its source</p>
+        <p>Instead of arguing with the 39 million, I took it apart. I found the two numbers it was built from, checked whether each one still holds, and redid the math with newer numbers. A refutation that shows where a number came from is easier to believe than one that just says it's wrong.</p>
+        <p>For the public post, I tried to follow Bergstrom and West's advice on calling bull. I kept it correct by showing a range instead of swapping in my own single number. I kept it charitable by not naming or mocking the creator, and by saying out loud that local water use is a real issue. I kept it clear and short enough for an Instagram post.</p>
+        <p>[Tie this to class. Name the technique as we called it in class and the reading or discussion it came from.]</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== 6. VERDICT ========== -->
+  <!-- ========== 6. VERDICT AND HOW IT LANDED ========== -->
   <section class="case-section">
     <div class="wrap case-grid">
       <h2 class="case-step"><span>06</span> The verdict</h2>
       <div class="case-content">
-        <p>[What I concluded. If part of the claim turned out true, say so here.]</p>
-        <!-- Only for public cases. Delete if not used. -->
-        <p>[How the public refutation landed. Replies, reactions, whether the post was changed or taken down.]</p>
+        <p>Bull. The 39 million gallons a day comes from a per-prompt estimate its own author has walked back, multiplied by an old usage count, and relabeled as cooling water. Newer numbers put ChatGPT's water use at roughly 0.2 to 10 million gallons a day. AI's water use can still matter a lot for the places where data centers are built. It just doesn't look like this.</p>
+
+        <h3 class="sub-head">How the post landed</h3>
+        <!-- Fill this in from analysis/03-backlash/deployment_log.csv -->
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">What I tracked</th><th scope="col">Before</th><th scope="col">After</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Story poll, "How much water does one ChatGPT prompt use?" Share who picked "a bottle"</td><td>[%]</td><td>[%]</td></tr>
+              <tr><td>Post views</td><td></td><td>[number]</td></tr>
+              <tr><td>Likes, shares and saves</td><td></td><td>[numbers]</td></tr>
+              <tr><td>Comments and DMs</td><td></td><td>[number]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>[What people said. Quote a few replies or DMs, and what your friend from September 16 thought.]</p>
+        <p>[Your read on whether it worked, and what you'd change.]</p>
       </div>
     </div>
   </section>
@@ -124,13 +154,26 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>07</span> Supporting files</h2>
       <div class="case-content">
-        <!-- Keep only the rows this case needs. -->
+        <h3 class="sub-head">Refutation rubric scores</h3>
+        <!-- Add the class refutation rubric categories and score the post. -->
+        <div class="table-wrap">
+          <table class="compare rubric">
+            <thead>
+              <tr><th scope="col">Rubric category</th><th scope="col">My post</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>[Category]</td><td>[score]</td></tr>
+              <tr><td>[Category]</td><td>[score]</td></tr>
+              <tr class="total"><td>Total</td><td>[score]</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul class="file-list">
-          <li><a href="#">Data viz rubric, scoring the original</a><span>[score]/10</span></li>
-          <li><a href="#">Data viz rubric, scoring my version</a><span>[score]/10</span></li>
-          <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/03-backlash">R code and data on GitHub</a><span>R</span></li>
-          <li><a href="#">Refutation rubric, scoring my public post</a><span>[score]</span></li>
-          <li><a href="#">Deployment tracking</a><span>log</span></li>
+          <li><a href="../assets/files/refutation-rubric.pdf">Full refutation rubric</a><span>PDF</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/water_math.R">R code for the water math</a><span>R</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/water_estimates.csv">The estimates and where each came from</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/deployment_log.csv">Deployment tracking log</a><span>CSV</span></li>
+          <li><a href="[link to the Instagram post]">The Instagram post</a><span>link</span></li>
         </ul>
       </div>
     </div>
@@ -142,8 +185,15 @@
       <h2 class="case-step"><span>08</span> Sources</h2>
       <div class="case-content">
         <ol class="sources">
-          <li>[Author or outlet. "Title." Where it was published, date. Link.]</li>
-          <li>[Source two]</li>
+          <li>Sally (@sally.ecogpt). "Have some water!" TikTok, May 25, 2026.</li>
+          <li>The Washington Post, with researchers at UC Riverside. Estimate of about 519 mL of water for a 100-word email written by GPT-4, September 2024.</li>
+          <li>Li, Pengfei, Jianyi Yang, Mohammad A. Islam and Shaolei Ren. "Making AI Less 'Thirsty'." Communications of the ACM, 2025.</li>
+          <li>Shaolei Ren's revised estimate of about 15 mL per GPT-4 prompt, about 5 mL on-site, as reported in The Atlantic, August 2026. [find and cite the Atlantic article directly]</li>
+          <li>Ocean Well Water. "Quenching the Thirst of AI: A Water Conservation Perspective." Shows the 519 mL × 285 million responses math, crediting Business Energy UK and the Washington Post.</li>
+          <li>Altman, Sam. "The Gentle Singularity." June 2025. About 0.000085 gallons of water per average ChatGPT query.</li>
+          <li>Axios, July 2025. OpenAI says ChatGPT gets over 2.5 billion prompts a day.</li>
+          <li>U.S. Geological Survey. US water use of about 322 billion gallons a day.</li>
+          <li>Bergstrom, Carl T., and Jevin D. West. <em>Calling Bullshit: The Art of Skepticism in a Data-Driven World.</em> Random House, 2020. [chapter on refuting bullshit]</li>
         </ol>
       </div>
     </div>
