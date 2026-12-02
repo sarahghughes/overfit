@@ -1,4 +1,4 @@
 label,prompts_per_day,kind,source
-"Old usage count behind the 39M claim",285000000,"reported","Water-industry article repeating Business Energy UK and Washington Post figures: about 285 million responses a day from 57 million users"
+"Guessed usage behind the 39M claim",285000000,"estimate","Rounded from 285.7M. Business Energy UK (updated June 2026): 400M weekly users (Reuters, Feb 2025) / 7 = 57.14M users a day, x an assumed 5 prompts each. Not a reported count."
 "OpenAI's latest official count",2500000000,"reported","OpenAI to Axios, July 2025: over 2.5 billion prompts a day. Still OpenAI's latest official daily figure as of Dec 2026"
 "If usage has doubled since then",5000000000,"assumption","Not a reported number. A what-if, since reported weekly users have grown a lot since mid-2025"

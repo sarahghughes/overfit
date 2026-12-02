@@ -18,7 +18,7 @@ ml_per_gallon <- 3785.41
 water   <- read.csv("water_estimates.csv")
 prompts <- read.csv("prompts.csv")
 
-old_prompts <- prompts$prompts_per_day[prompts$label == "Old usage count behind the 39M claim"]
+old_prompts <- prompts$prompts_per_day[prompts$label == "Guessed usage behind the 39M claim"]
 new_prompts <- prompts$prompts_per_day[prompts$label == "OpenAI's latest official count"]
 double_prompts <- prompts$prompts_per_day[prompts$label == "If usage has doubled since then"]
 
@@ -81,7 +81,7 @@ chart <- ggplot(bars, aes(gallons_per_day / 1e6, label)) +
        subtitle = "Gallons per day, counting both data center cooling and power plants, the same scope as the viral number.",
        x = "Million gallons per day", y = NULL,
        caption = paste(strwrap(paste(
-         "The viral 39 million = 519 mL per 100-word email (Washington Post and UC Riverside, 2024) x 285 million responses a day (an old usage count).",
+         "The viral 39 million = 519 mL per 100-word email (Washington Post and UC Riverside, 2024) x 285 million responses a day (a guess from Feb 2025 weekly users, not a reported count).",
          "Updated estimate = about 15 mL per GPT-4 prompt, Shaolei Ren (UC Riverside), as reported by Forbes (July 2026) and The Atlantic (Aug 2026).",
          "2.5 billion prompts a day = OpenAI to Axios, July 2025, its latest official count. The dashed bar is a what-if, not a reported number. Math by Sarah Hughes."), width = 150), collapse = "\n")) +
   theme_minimal(base_family = font, base_size = 13) +
