@@ -1,0 +1,7 @@
+benchmark,model,score,released,source
+PatchBench,GPT-6 Astra,71.1,yes,"OpenAI, Cyber at the Frontier keynote, Nov 12 2026, ~22:03"
+PatchBench,GPT-6 Cyber,73.5,yes,"OpenAI, Cyber at the Frontier keynote, Nov 12 2026, ~22:03"
+PatchBench,Upcoming Cyber Model,79.1,no,"OpenAI, Cyber at the Frontier keynote, Nov 12 2026, ~22:03"
+ExploitGym,GPT-6 Astra,42.4,yes,"OpenAI, Cyber at the Frontier keynote, Nov 12 2026, ~20:58 (score at end of each line)"
+ExploitGym,GPT-6 Cyber,52.6,yes,"OpenAI, Cyber at the Frontier keynote, Nov 12 2026, ~20:58 (score at end of each line)"
+ExploitGym,Upcoming Cyber Model,77.0,no,"OpenAI, Cyber at the Frontier keynote, Nov 12 2026, ~20:58 (score at end of each line)"

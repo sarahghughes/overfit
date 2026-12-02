@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Case 01: [short claim] | Overfit</title>
-  <meta name="description" content="[One sentence on what this case checks and what I found.]">
+  <title>Case 01: OpenAI's PatchBench slide | Overfit</title>
+  <meta name="description" content="OpenAI showed its new cyber model fixing bugs far better than the last one. The numbers say it's only a little better. The chart's cut-off axis made up the difference.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,16 +31,13 @@
   <section class="case-hero wrap">
     <p class="case-label"><span class="mark-num hype">Case 01</span></p>
     <p class="case-kind"><span class="mark hype">Hype</span>, about what AI can do</p>
-    <h1>[The claim, in plain words]</h1>
+    <h1>OpenAI's chart made its new model look way better at fixing bugs. It's only a little better.</h1>
 
-    <!-- Keep only the criteria this case covers. Delete the others. -->
     <ul class="criteria" aria-label="Which parts of the assignment this case covers">
       <li>Visual BS busting</li>
-      <li>BS busting with R</li>
-      <li>Public BS busting</li>
     </ul>
 
-    <p class="verdict-line"><span class="verdict-tag">Verdict</span> [One line. Bull, partly true, or actually holds up.]</p>
+    <p class="verdict-line"><span class="verdict-tag">Verdict</span> Bull. The scores are real, but the chart stretches the gaps about 12 times bigger than they are.</p>
   </section>
 
   <!-- ========== 1. THE ORIGINAL ========== -->
@@ -49,10 +46,11 @@
       <h2 class="case-step"><span>01</span> The original</h2>
       <div class="case-content">
         <figure>
-          <div class="placeholder tall" role="img" aria-label="Placeholder for a screenshot of the original claim">[screenshot of the original]</div>
-          <figcaption>[Who posted it, where, and when.] <a href="#">[Link to the original]</a></figcaption>
+          <img src="../assets/img/case01_original_patchbench.png" alt="Screenshot of OpenAI's Cyber at the Frontier livestream. A presenter stands next to a slide titled PatchBench with three bars. GPT-6 Astra is labeled 71.1 percent, GPT-6 Cyber 73.5 percent, and Upcoming Cyber Model 79.1 percent. The y-axis runs from 65 to 80 percent.">
+          <figcaption>OpenAI, "Cyber at the Frontier" keynote livestream on YouTube, November 12, 2026, at about 22:03. <a href="[paste the unlisted video URL]">Watch the original</a></figcaption>
         </figure>
-        <p>[What the claim says, in a sentence or two. Describe it fairly, the way the person who posted it would.]</p>
+        <p>During its November 12 keynote on AI for cybersecurity, OpenAI showed how well three of its models do on PatchBench, a test where the AI has to fix a planted bug in a program without breaking anything else. GPT-6 Astra scored 71.1%, GPT-6 Cyber scored 73.5%, and an "Upcoming Cyber Model" that isn't out yet scored 79.1%.</p>
+        <p>The point of the slide was that each new model is a clear step up, and that the next one is a big leap at fixing security holes, not just finding them.</p>
       </div>
     </div>
   </section>
@@ -62,8 +60,9 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>02</span> Why it's worth calling out</h2>
       <div class="case-content">
-        <p>[How far it spread, who it reaches, and what harm it could do if people believe it.]</p>
-        <p>[How I spotted it in the wild this semester.]</p>
+        <p>This wasn't a random post. It was a company's official launch event, the livestream had about 64,000 views, and photos of the slides spread on X the same day. One post showing only the flashier ExploitGym slide got over 10,000 views with the caption "OpenAI's next model will be fun."</p>
+        <p>Security teams, companies and regular people use launch charts like this to decide which AI tools to trust with their systems. If a chart makes a model look much better at fixing security holes than it really is, people can end up trusting it with more than they should.</p>
+        <p>[How you came across it this semester.]</p>
       </div>
     </div>
   </section>
@@ -73,11 +72,23 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>03</span> What's off about it</h2>
       <div class="case-content">
-        <p>[The specific problems. Bad axis, cherry-picked dates, missing context, wrong math, and so on.]</p>
-        <ul>
-          <li>[Problem one]</li>
-          <li>[Problem two]</li>
-        </ul>
+        <p><strong>The y-axis starts at 65%, not 0.</strong> That means each bar only shows the part of the score above 65. GPT-6 Astra's bar shows 6.1 points of its 71.1%. The upcoming model's bar shows 14.1 points of its 79.1%.</p>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Looks like</th><th scope="col">Really is</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GPT-6 Astra</td><td>71.1%</td><td>starting point</td><td>starting point</td></tr>
+              <tr><td>GPT-6 Cyber</td><td>73.5%</td><td>1.4x Astra</td><td>1.03x Astra</td></tr>
+              <tr><td>Upcoming model</td><td>79.1%</td><td>2.3x Astra</td><td>1.11x Astra</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Edward Tufte has a name for this. The <strong>lie factor</strong> is the size of a change in the picture divided by the size of the same change in the data. An honest chart scores 1. This one scores about <strong>11.7</strong>, so every gap on the slide is drawn almost 12 times bigger than it really is.</p>
+        <p><strong>The presenter's words don't match his chart.</strong> While the slide was up, he said GPT-6 Cyber had "modest improvements" over Astra. He was right, it's 2.4 points. But the chart draws that gain as a bar about 40% taller. Most people remember the picture, not the wording.</p>
+        <p><strong>The tallest bar can't be checked.</strong> The upcoming model isn't released, and OpenAI hasn't put out anything written about it. It's the biggest bar on the slide, and nobody outside the company can test it.</p>
+        <p><strong>There's no context.</strong> The slide doesn't say how PatchBench works, how many bugs were in it, or what settings were used.</p>
       </div>
     </div>
   </section>
@@ -88,10 +99,15 @@
       <h2 class="case-step"><span>04</span> The honest version</h2>
       <div class="case-content">
         <figure>
-          <div class="placeholder tall" role="img" aria-label="Placeholder for my refutation">[my better chart, or the public post I made]</div>
-          <figcaption>[What this shows and where the data came from.]</figcaption>
+          <img src="../assets/img/case01_before_after.png" alt="Two bar charts side by side with the same three PatchBench scores. On the left, the y-axis runs from 65 to 80 percent and the upcoming model's bar looks more than twice as tall as GPT-6 Astra's. On the right, the y-axis starts at 0 and all three bars look close in height, between 71 and 79 percent.">
+          <figcaption>Left, the same axis OpenAI used. Right, the same numbers with the axis starting at 0. The upcoming model is drawn as an outline because it isn't released and its score can't be checked. Made in R, <a href="https://github.com/sarahghughes/overfit/tree/main/analysis/01-hype">code here</a>.</figcaption>
         </figure>
-        <p>[Walk through what the honest version shows and how it compares to the original.]</p>
+        <p>With the axis starting at 0, the story changes. All three models already fix most of the bugs. Cyber is a hair better than Astra, and the upcoming model is about 8 points better. That's real progress, just not the leap the slide made it look like.</p>
+        <figure>
+          <img src="../assets/img/case01_both_benchmarks.png" alt="Two bar charts on the same 0 to 100 percent scale. ExploitGym, writing an attack for a known bug, shows GPT-6 Astra at 42.4, GPT-6 Cyber at 52.6, and the upcoming model at 77.0 percent. PatchBench, fixing a bug, shows 71.1, 73.5 and 79.1 percent.">
+          <figcaption>OpenAI's two benchmark slides on the same zero-based scale. ExploitGym scores are where OpenAI's lines ended, and the models weren't given the same amount of thinking time.</figcaption>
+        </figure>
+        <p>Putting OpenAI's two slides on the same scale shows something the truncated axis hid. On ExploitGym, which tests how well a model can write an attack for a known bug, the upcoming model jumps way ahead. On PatchBench, which tests fixing bugs, it only inches ahead. The new model got a lot better at breaking in and only a little better at fixing. The PatchBench chart was drawn to make those two stories look the same.</p>
       </div>
     </div>
   </section>
@@ -101,8 +117,10 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>05</span> How I did it</h2>
       <div class="case-content">
-        <p class="technique"><span class="verdict-tag">Technique</span> [Name of the refutation technique from class]</p>
-        <p>[Why I picked this technique for this claim and this audience, and how it ties to class readings or discussions. Cite Bergstrom and West where it fits.]</p>
+        <p class="technique"><span class="verdict-tag">Technique</span> Redrawing the chart honestly</p>
+        <p>I took the scores straight off OpenAI's slides and rebuilt the chart in R with the y-axis starting at 0. Bergstrom and West point out that a bar chart shows values by the length of its bars, so the bars have to start at zero or the lengths mean nothing. I also worked out Tufte's lie factor to put a number on how much the cut-off axis stretched the gaps.</p>
+        <p>I put the original and the honest version side by side instead of just showing mine, so you can see the trick for yourself. I also drew the unreleased model differently so it doesn't get the same trust as models people can actually test.</p>
+        <p>[Tie this to class. Name the technique as we called it in class and the reading or discussion it came from.]</p>
       </div>
     </div>
   </section>
@@ -112,9 +130,8 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>06</span> The verdict</h2>
       <div class="case-content">
-        <p>[What I concluded. If part of the claim turned out true, say so here.]</p>
-        <!-- Only for public cases. Delete if not used. -->
-        <p>[How the public refutation landed. Replies, reactions, whether the post was changed or taken down.]</p>
+        <p>Bull. OpenAI didn't make up any numbers, and the newer models really are better at PatchBench. But the slide took gaps of 2 to 8 points and drew them to look huge, gave the most room to a model nobody can check, and hid the difference between how fast the new model got better at attacking and how slowly it got better at fixing.</p>
+        <p>Someone on X caught the axis the same day, so I wasn't the only one who noticed. Their post named the problem. This case fixes it, measures it, and shows what the honest chart says.</p>
       </div>
     </div>
   </section>
@@ -124,13 +141,29 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>07</span> Supporting files</h2>
       <div class="case-content">
-        <!-- Keep only the rows this case needs. -->
+        <h3 class="sub-head">Data viz rubric scores</h3>
+        <!-- Draft scores. Check each one against the class rubric before publishing. -->
+        <div class="table-wrap">
+          <table class="compare rubric">
+            <thead>
+              <tr><th scope="col">Rubric category</th><th scope="col">OpenAI's slide</th><th scope="col">My version</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Accuracy, honesty &amp; scaling (3)<br><span class="note">Mine starts at 0. Theirs starts at 65, lie factor about 11.7.</span></td><td>0</td><td>3</td></tr>
+              <tr><td>Clarity &amp; labeling (2)<br><span class="note">Theirs has value labels but no axis title and no explanation of the test.</span></td><td>1</td><td>2</td></tr>
+              <tr><td>Appropriate visualization choice (1)<br><span class="note">A bar chart fits three scores in both.</span></td><td>1</td><td>1</td></tr>
+              <tr><td>Data credibility &amp; context (1)<br><span class="note">Theirs has no source details and an unreleased model. Mine cites the keynote and flags the unreleased model.</span></td><td>0</td><td>1</td></tr>
+              <tr><td>Effective communication (1)<br><span class="note">Theirs makes small gains look like big ones.</span></td><td>0</td><td>1</td></tr>
+              <tr><td>Visual design &amp; accessibility (2)<br><span class="note">Both are clean. Mine doesn't rely on color alone to mark the unreleased model.</span></td><td>2</td><td>2</td></tr>
+              <tr class="total"><td>Total</td><td>4/10</td><td>10/10</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul class="file-list">
-          <li><a href="#">Data viz rubric, scoring the original</a><span>[score]/10</span></li>
-          <li><a href="#">Data viz rubric, scoring my version</a><span>[score]/10</span></li>
+          <li><a href="../assets/files/data-viz-rubric.pdf">Full data viz rubric</a><span>PDF</span></li>
           <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/01-hype">R code and data on GitHub</a><span>R</span></li>
-          <li><a href="#">Refutation rubric, scoring my public post</a><span>[score]</span></li>
-          <li><a href="#">Deployment tracking</a><span>log</span></li>
+          <li><a href="../assets/img/case01_original_exploitgym.png">OpenAI's ExploitGym slide</a><span>image</span></li>
+          <li><a href="../assets/img/case01_x_reply.png">The X reply that flagged the axis</a><span>image</span></li>
         </ul>
       </div>
     </div>
@@ -142,8 +175,11 @@
       <h2 class="case-step"><span>08</span> Sources</h2>
       <div class="case-content">
         <ol class="sources">
-          <li>[Author or outlet. "Title." Where it was published, date. Link.]</li>
-          <li>[Source two]</li>
+          <li>OpenAI. "Cyber at the Frontier." YouTube livestream (unlisted), November 12, 2026. PatchBench slide at about 22:03, ExploitGym slide at about 20:58. [paste URL]</li>
+          <li>Binkg (@dummerspast39). Reply on X pointing out the 65% axis, November 12, 2026.</li>
+          <li>Lisan al Gaib (@scaling01). Post on X sharing the ExploitGym slide, November 12, 2026.</li>
+          <li>Bergstrom, Carl T., and Jevin D. West. <em>Calling Bullshit: The Art of Skepticism in a Data-Driven World.</em> Random House, 2020. [chapter on misleading data visualizations]</li>
+          <li>Tufte, Edward R. <em>The Visual Display of Quantitative Information.</em> Graphics Press, 1983. The lie factor.</li>
         </ol>
       </div>
     </div>

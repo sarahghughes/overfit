@@ -361,3 +361,10 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 }
 .compare td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
 .compare td:not(:first-child), .compare th:not(:first-child) { width: 120px; }
+
+/* ---------- case images and rubric table ---------- */
+.case-content figure img { border: 1px solid var(--rule); background: #fff; }
+.case-content > p + figure, .case-content > div + figure { margin-top: 32px; }
+.compare .note { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.compare tr.total td { font-weight: 700; border-bottom: 1px solid var(--ink); }
+.case-thumb img { width: 100%; height: 160px; object-fit: cover; object-position: right top; border: 1px solid var(--rule); }
