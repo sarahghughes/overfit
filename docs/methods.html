@@ -29,7 +29,7 @@
 
   <section class="case-hero wrap">
     <p class="case-label">Methods &amp; Files</p>
-    <h1>[One line inviting people to check your work]</h1>
+    <h1>Don't take my word for it. Here's everything I used.</h1>
   </section>
 
   <!-- ========== RUBRICS ========== -->
@@ -37,11 +37,11 @@
     <div class="wrap case-grid">
       <h2 class="case-step">The rubrics</h2>
       <div class="case-content">
-        <p>[A sentence on how the class built these rubrics together and how you used them to score each case.]</p>
+        <p>Our class built these rubrics together this semester. I used the data viz rubric to score OpenAI's chart and my rebuild in case 01, and the refutation rubric to score my flyer in case 03.</p>
         <!-- Put the PDFs in docs/assets/files/ and update the links. -->
         <ul class="file-list">
           <li><a href="assets/files/Data%20Vis%20Rubric_DCS%20105_Fall%202026.pdf">Data viz rubric</a><span>PDF</span></li>
-          <li><a href="assets/files/refutation-rubric.pdf">Refutation rubric</a><span>PDF</span></li>
+          <li><a href="assets/files/Refutation%20Rubric_DCS105_Fall2026.pdf">Refutation rubric</a><span>PDF</span></li>
         </ul>
       </div>
     </div>
@@ -53,8 +53,9 @@
       <h2 class="case-step">Tools</h2>
       <div class="case-content">
         <ul class="file-list key-list">
-          <li><span class="tool-name">R</span><span>[Version, and the packages you used, like ggplot2]</span></li>
-          <li><span class="tool-name">[Tool]</span><span>[What you used it for]</span></li>
+          <li><span class="tool-name">R</span><span>All the math and every chart I made. ggplot2 for the charts, and patchwork to put two charts side by side in case 01.</span></li>
+          <li><span class="tool-name">Google Forms</span><span>The anonymous survey linked from the case 03 flyer, through a QR code.</span></li>
+          <li><span class="tool-name">GitHub</span><span>Holds the code, data and full edit history. GitHub Pages hosts this site.</span></li>
         </ul>
       </div>
     </div>
@@ -66,21 +67,29 @@
       <h2 class="case-step">Data and code, by case</h2>
       <div class="case-content">
 
-        <h3 class="sub-head"><span class="mark-num hype">01</span> <a href="cases/01.html">[Case 01 short name]</a></h3>
+        <h3 class="sub-head"><span class="mark-num hype">01</span> <a href="cases/01.html">OpenAI's PatchBench chart</a></h3>
         <ul class="file-list">
-          <li><a href="#">[Data source name]</a><span>data</span></li>
+          <li><a href="https://www.youtube.com/watch?v=YsnS2PpTr1w">OpenAI's "Cyber at the Frontier" keynote, where the scores come from</a><span>video</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/01-hype/patchbench_data.csv">The scores, copied off the slides</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/01-hype/patchbench_rebuild.R">Rebuilds the chart and works out the lie factor</a><span>R</span></li>
           <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/01-hype">Code and data folder</a><span>GitHub</span></li>
         </ul>
 
-        <h3 class="sub-head"><span class="mark-num fear">02</span> <a href="cases/02.html">[Case 02 short name]</a></h3>
+        <h3 class="sub-head"><span class="mark-num fear">02</span> <a href="cases/02.html">Fortune on entry-level hiring</a></h3>
         <ul class="file-list">
-          <li><a href="#">[Data source name]</a><span>data</span></li>
+          <li><a href="https://ledextract.ces.census.gov/">Census Quarterly Workforce Indicators, hiring and jobs by age and industry</a><span>data</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/02-fear/hires_emp_by_group.csv">Hiring and jobs for each age group, summed from my thesis data</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/02-fear/top_fifth_industries.csv">The most AI-exposed fifth of industries, using Felten, Raj and Seamans' exposure score</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/02-fear/hiring_rebuild.R">Compares young and older workers and makes the charts</a><span>R</span></li>
           <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/02-fear">Code and data folder</a><span>GitHub</span></li>
         </ul>
 
-        <h3 class="sub-head"><span class="mark-num backlash">03</span> <a href="cases/03.html">[Case 03 short name]</a></h3>
+        <h3 class="sub-head"><span class="mark-num backlash">03</span> <a href="cases/03.html">"39 million gallons a day"</a></h3>
         <ul class="file-list">
-          <li><a href="#">[Data source name]</a><span>data</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/water_estimates.csv">Water per prompt, from each estimate I used</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/prompts.csv">Prompts a day, from each count I used</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/water_math.R">Rebuilds the 39 million and redoes the math</a><span>R</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/03-backlash/deployment_log.csv">Log of where the flyer went and how the survey turned out</a><span>CSV</span></li>
           <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/03-backlash">Code and data folder</a><span>GitHub</span></li>
         </ul>
 
@@ -93,7 +102,7 @@
     <div class="wrap case-grid">
       <h2 class="case-step">AI and other help</h2>
       <div class="case-content">
-        <p>[How you used AI tools and any other help, following the class AI and resource use policy. Say what they did and what you did yourself.]</p>
+        <p>I used Claude, an AI assistant, as a helper on this project. I chose the three claims, decided what to check and how, ran the code myself, made the final call on each verdict, and edited every page until it said what I meant.</p>
       </div>
     </div>
   </section>
