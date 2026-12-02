@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Case 02: [short claim] | Overfit</title>
-  <meta name="description" content="[One sentence on what this case checks and what I found.]">
+  <title>Case 02: "Entry-level hiring dried up" | Overfit</title>
+  <meta name="description" content="Fortune said entry-level hiring dried up after ChatGPT. Young workers' jobs did shrink in AI-exposed industries, but hiring fell for everyone, and the data can't pin it on ChatGPT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,16 +31,13 @@
   <section class="case-hero wrap">
     <p class="case-label"><span class="mark-num fear">Case 02</span></p>
     <p class="case-kind"><span class="mark fear">Fear</span>, about AI and jobs</p>
-    <h1>[The claim, in plain words]</h1>
+    <h1>Fortune said entry-level hiring dried up after ChatGPT. Young jobs did shrink, but not the way the story says.</h1>
 
-    <!-- Keep only the criteria this case covers. Delete the others. -->
     <ul class="criteria" aria-label="Which parts of the assignment this case covers">
-      <li>Visual BS busting</li>
       <li>BS busting with R</li>
-      <li>Public BS busting</li>
     </ul>
 
-    <p class="verdict-line"><span class="verdict-tag">Verdict</span> [One line. Bull, partly true, or actually holds up.]</p>
+    <p class="verdict-line"><span class="verdict-tag">Verdict</span> Partly true. Young workers lost ground in AI-exposed industries, but hiring fell for everyone, and the timing doesn't point to ChatGPT.</p>
   </section>
 
   <!-- ========== 1. THE ORIGINAL ========== -->
@@ -49,10 +46,11 @@
       <h2 class="case-step"><span>01</span> The original</h2>
       <div class="case-content">
         <figure>
-          <div class="placeholder tall" role="img" aria-label="Placeholder for a screenshot of the original claim">[screenshot of the original]</div>
-          <figcaption>[Who posted it, where, and when.] <a href="#">[Link to the original]</a></figcaption>
+          <div class="placeholder tall" role="img" aria-label="Placeholder for a screenshot of the Fortune article">[screenshot of the Fortune headline and subheadline]</div>
+          <figcaption>Catherina Gioino, Fortune, September 17, 2026. Also syndicated on Yahoo Finance. <a href="https://fortune.com/2026/09/17/ai-chatgpt-college-majors-retail-jobs/">Read the original</a></figcaption>
         </figure>
-        <p>[What the claim says, in a sentence or two. Describe it fairly, the way the person who posted it would.]</p>
+        <p>The article's headline says college grads in AI-exposed majors are ending up in retail and food service. Its subheadline sums up the claim this case checks, "Entry-level hiring dried up after ChatGPT."</p>
+        <p>The article leans on a Census Bureau working paper by Lee Tucker. Tucker found that employment of 22 to 24 year olds in the most AI-exposed industries fell about 12% in the ten quarters after ChatGPT came out, and that fewer hires were the main reason. The article also mentions a second Census paper about college majors. This case is only about the first one, the hiring claim.</p>
       </div>
     </div>
   </section>
@@ -62,8 +60,9 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>02</span> Why it's worth calling out</h2>
       <div class="case-content">
-        <p>[How far it spread, who it reaches, and what harm it could do if people believe it.]</p>
-        <p>[How I spotted it in the wild this semester.]</p>
+        <p>This story is aimed at people like me. Students and new grads are deciding what to major in, which jobs to apply for, and whether to go to grad school, and "AI killed entry-level hiring" is the kind of headline that changes those decisions.</p>
+        <p>It's also not a one-off. Fortune ran a new piece on December 1, 2026 that repeats the same idea, that AI is taking over the entry-level jobs that used to be a graduate's first step.</p>
+        <p>[How you came across it this semester, and the connection to your thesis.]</p>
       </div>
     </div>
   </section>
@@ -73,11 +72,11 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>03</span> What's off about it</h2>
       <div class="case-content">
-        <p>[The specific problems. Bad axis, cherry-picked dates, missing context, wrong math, and so on.]</p>
-        <ul>
-          <li>[Problem one]</li>
-          <li>[Problem two]</li>
-        </ul>
+        <p>For my senior thesis in economics I rebuilt Tucker's study from the same public Census data (the Quarterly Workforce Indicators) and then changed the choices behind it one at a time. Here's what holds up and what doesn't.</p>
+        <p><strong>The comparison leaves out older workers.</strong> Tucker compared young workers in AI-exposed industries with young workers in other industries. But hiring in exposed industries like tech and finance fell for workers of every age after the 2021 to 2022 hiring boom. Once you compare young workers with 35 to 54 year olds in the same industries, the drop in young hiring shrinks from about 19% to about 2%, and it isn't statistically significant. My 95% confidence interval rules out a relative drop in young hiring bigger than about 6%.</p>
+        <p><strong>"Dried up" is too strong even for the source.</strong> Tucker's own summary says the hiring rate in exposed industries had largely recovered by early 2025.</p>
+        <p><strong>The timing doesn't fit ChatGPT.</strong> The gap between young and older workers in exposed industries started opening around 2020, more than two years before ChatGPT. Remote work spread through almost the same office industries at the same time, and the data can't tell the two apart.</p>
+        <p><strong>What's real.</strong> Young workers' jobs did shrink. In my main version, employment of 22 to 24 year olds in the most exposed fifth of industries fell about 10% relative to older workers in the same industries, roughly 110,000 jobs. That held up through every check I ran. It came from slower hiring across the whole industry, which costs young people more because they're the ones being hired in.</p>
       </div>
     </div>
   </section>
@@ -88,10 +87,16 @@
       <h2 class="case-step"><span>04</span> The honest version</h2>
       <div class="case-content">
         <figure>
-          <div class="placeholder tall" role="img" aria-label="Placeholder for my refutation">[my better chart, or the public post I made]</div>
-          <figcaption>[What this shows and where the data came from.]</figcaption>
+          <img src="../assets/img/case02_hires.png" alt="Two line charts of hires compared with 2019, for ages 22 to 24 and 35 to 54. In both the most AI-exposed fifth of industries and all other industries, young hiring falls to about 83 to 84 percent of its 2019 level by 2025, and older hiring stays higher. The gap between the two lines grows by about the same amount in both panels.">
+          <figcaption>Hires in each quarter compared with the same quarter of 2019. Made in R from Census QWI data, <a href="https://github.com/sarahghughes/overfit/tree/main/analysis/02-fear">code here</a>.</figcaption>
         </figure>
-        <p>[Walk through what the honest version shows and how it compares to the original.]</p>
+        <p>If AI were the reason firms stopped hiring young people, young hiring should fall more in the industries AI affects most. It didn't. From the year before ChatGPT to mid-2025, young hires fell about 28% in the most exposed fifth of industries and about 25% everywhere else. Older hires fell too. The gap between young and older hiring grew by almost exactly the same amount in both groups of industries, less than 1 point apart.</p>
+        <figure>
+          <img src="../assets/img/case02_employment.png" alt="Two line charts of employment compared with 2019. In the most AI-exposed fifth, employment of 22 to 24 year olds drops in 2020, recovers to about 102 by late 2022, then falls to about 93 by 2025, while employment of 35 to 54 year olds climbs to about 110. In all other industries both age groups climb to about 104 or 105.">
+          <figcaption>Number of workers in each quarter compared with the same quarter of 2019. Same data and code.</figcaption>
+        </figure>
+        <p>The number of young workers is where the real story is. In the exposed fifth, young employment fell while older employment kept growing. In other industries, both grew. That's the part of the claim that holds up. Notice that the young line in exposed industries already broke away in 2020, not in late 2022.</p>
+        <p>These charts are simple totals with no statistical controls, so the numbers are a little different from the regression results in my thesis. They point the same way. The raw young-versus-older gap in employment comes out about 9 points worse in the exposed fifth, close to my thesis estimate of about 10.</p>
       </div>
     </div>
   </section>
@@ -101,8 +106,10 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>05</span> How I did it</h2>
       <div class="case-content">
-        <p class="technique"><span class="verdict-tag">Technique</span> [Name of the refutation technique from class]</p>
-        <p>[Why I picked this technique for this claim and this audience, and how it ties to class readings or discussions. Cite Bergstrom and West where it fits.]</p>
+        <p class="technique"><span class="verdict-tag">Technique</span> Checking the comparison group</p>
+        <p>A claim like "young hiring fell in AI-exposed industries" is only meaningful compared with something. I asked what else could explain the drop, and the obvious answer was that hiring fell for everyone in those industries. So I compared young workers with older workers in the same industries, which takes out anything that hit the whole industry at once, like the end of the 2021 to 2022 hiring boom. Then I checked whether the timing actually lined up with ChatGPT.</p>
+        <p>I did the original analysis in Python for my thesis. For this case I rebuilt the key comparison in R from the same Census data.</p>
+        <p>[Tie this to class. Name the technique as we called it in class, for example looking for confounders or asking "compared to what," and the reading it came from.]</p>
       </div>
     </div>
   </section>
@@ -112,9 +119,8 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>06</span> The verdict</h2>
       <div class="case-content">
-        <p>[What I concluded. If part of the claim turned out true, say so here.]</p>
-        <!-- Only for public cases. Delete if not used. -->
-        <p>[How the public refutation landed. Replies, reactions, whether the post was changed or taken down.]</p>
+        <p>Partly true. Young workers really did lose ground in the industries most exposed to AI, about 10% relative to older workers in the same industries. But "entry-level hiring dried up after ChatGPT" gets the how and the when wrong. Hiring fell for workers of every age in those industries, the young-versus-older gap in hiring barely moved, and the slide started around 2020, before ChatGPT existed.</p>
+        <p>The honest headline is less scary and more useful. Something is squeezing young workers in office industries, and it might be AI, remote work or both, but we can't tell yet.</p>
       </div>
     </div>
   </section>
@@ -124,13 +130,11 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>07</span> Supporting files</h2>
       <div class="case-content">
-        <!-- Keep only the rows this case needs. -->
         <ul class="file-list">
-          <li><a href="#">Data viz rubric, scoring the original</a><span>[score]/10</span></li>
-          <li><a href="#">Data viz rubric, scoring my version</a><span>[score]/10</span></li>
-          <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/02-fear">R code and data on GitHub</a><span>R</span></li>
-          <li><a href="#">Refutation rubric, scoring my public post</a><span>[score]</span></li>
-          <li><a href="#">Deployment tracking</a><span>log</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/02-fear/hiring_rebuild.R">R code for this case</a><span>R</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/02-fear/hires_emp_by_group.csv">Summary data used in the charts</a><span>CSV</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/02-fear/top_fifth_industries.csv">The 39 most AI-exposed industries</a><span>CSV</span></li>
+          <li><a href="#">[My senior thesis, if you want to share it]</a><span>PDF</span></li>
         </ul>
       </div>
     </div>
@@ -142,8 +146,11 @@
       <h2 class="case-step"><span>08</span> Sources</h2>
       <div class="case-content">
         <ol class="sources">
-          <li>[Author or outlet. "Title." Where it was published, date. Link.]</li>
-          <li>[Source two]</li>
+          <li>Gioino, Catherina. "College grads shut out of AI-exposed majors since 2022 are ending up in retail and food service instead of the white-collar jobs they studied for." Fortune, September 17, 2026.</li>
+          <li>Tucker, Lee C. "You're (not) Hired: Artificial Intelligence and Early Career Hiring in the Quarterly Workforce Indicators." U.S. Census Bureau, CES Working Paper 26-27, April 2026.</li>
+          <li>Hughes, Sarah. "The Early-Career Employment Drop in AI-Exposed Industries: How Robust Is It?" Senior thesis, Department of Economics, Bates College, 2026.</li>
+          <li>U.S. Census Bureau. Quarterly Workforce Indicators, LED Extraction Tool, 2015Q1 to 2025Q3.</li>
+          <li>Felten, Edward, Manav Raj and Robert Seamans. "Occupational, Industry, and Geographic Exposure to Artificial Intelligence." Strategic Management Journal, 2021.</li>
         </ol>
       </div>
     </div>
