@@ -111,6 +111,24 @@
           <figcaption>OpenAI's two benchmark slides on the same zero-based scale. ExploitGym scores are where OpenAI's lines ended, and the models weren't given the same amount of thinking time.</figcaption>
         </figure>
         <p>Putting OpenAI's two slides on the same scale shows something the truncated axis hid. On ExploitGym, which tests how well a model can write an attack for a known bug, the upcoming model jumps way ahead. On PatchBench, which tests fixing bugs, it only inches ahead. The new model got a lot better at breaking in and only a little better at fixing. The PatchBench chart was drawn to make those two stories look the same.</p>
+
+        <h3 class="sub-head">Data viz rubric scores</h3>
+        <div class="table-wrap">
+          <table class="compare rubric">
+            <thead>
+              <tr><th scope="col">Rubric category</th><th scope="col">OpenAI's slide</th><th scope="col">My version</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Accuracy, honesty &amp; scaling (3)<br><span class="note">Mine starts at 0. Theirs starts at 65, lie factor about 11.7.</span></td><td>0</td><td>3</td></tr>
+              <tr><td>Clarity &amp; labeling (2)<br><span class="note">Theirs has value labels but no axis title and no explanation of the test.</span></td><td>1</td><td>2</td></tr>
+              <tr><td>Appropriate visualization choice (1)<br><span class="note">A bar chart fits three scores in both.</span></td><td>1</td><td>1</td></tr>
+              <tr><td>Data credibility &amp; context (1)<br><span class="note">Theirs has no source details and an unreleased model. Mine cites the keynote and flags the unreleased model.</span></td><td>0</td><td>1</td></tr>
+              <tr><td>Effective communication (1)<br><span class="note">Theirs makes small gains look like big ones.</span></td><td>0</td><td>1</td></tr>
+              <tr><td>Visual design &amp; accessibility (2)<br><span class="note">Both are clean. Mine doesn't rely on color alone to mark the unreleased model.</span></td><td>2</td><td>2</td></tr>
+              <tr class="total"><td>Total</td><td>4/10</td><td>10/10</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -144,27 +162,10 @@
     <div class="wrap case-grid">
       <h2 class="case-step"><span>07</span> Supporting files</h2>
       <div class="case-content">
-        <h3 class="sub-head">Data viz rubric scores</h3>
-        <!-- Draft scores. Check each one against the class rubric before publishing. -->
-        <div class="table-wrap">
-          <table class="compare rubric">
-            <thead>
-              <tr><th scope="col">Rubric category</th><th scope="col">OpenAI's slide</th><th scope="col">My version</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Accuracy, honesty &amp; scaling (3)<br><span class="note">Mine starts at 0. Theirs starts at 65, lie factor about 11.7.</span></td><td>0</td><td>3</td></tr>
-              <tr><td>Clarity &amp; labeling (2)<br><span class="note">Theirs has value labels but no axis title and no explanation of the test.</span></td><td>1</td><td>2</td></tr>
-              <tr><td>Appropriate visualization choice (1)<br><span class="note">A bar chart fits three scores in both.</span></td><td>1</td><td>1</td></tr>
-              <tr><td>Data credibility &amp; context (1)<br><span class="note">Theirs has no source details and an unreleased model. Mine cites the keynote and flags the unreleased model.</span></td><td>0</td><td>1</td></tr>
-              <tr><td>Effective communication (1)<br><span class="note">Theirs makes small gains look like big ones.</span></td><td>0</td><td>1</td></tr>
-              <tr><td>Visual design &amp; accessibility (2)<br><span class="note">Both are clean. Mine doesn't rely on color alone to mark the unreleased model.</span></td><td>2</td><td>2</td></tr>
-              <tr class="total"><td>Total</td><td>4/10</td><td>10/10</td></tr>
-            </tbody>
-          </table>
-        </div>
         <ul class="file-list">
           <li><a href="../assets/files/Data%20Vis%20Rubric_DCS%20105_Fall%202026.pdf" target="_blank" rel="noopener">Full data viz rubric</a><span>PDF</span></li>
-          <li><a href="https://github.com/sarahghughes/overfit/tree/main/analysis/01-hype" target="_blank" rel="noopener">R code and data on GitHub</a><span>R</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/01-hype/patchbench_rebuild.R" target="_blank" rel="noopener">R code for this case</a><span>R</span></li>
+          <li><a href="https://github.com/sarahghughes/overfit/blob/main/analysis/01-hype/patchbench_data.csv" target="_blank" rel="noopener">The scores, copied off the slides</a><span>CSV</span></li>
           <li><a href="../assets/img/case01_original_exploitgym.png" target="_blank" rel="noopener">OpenAI's ExploitGym slide</a><span>image</span></li>
           <li><a href="../assets/img/case01_x_reply.png" target="_blank" rel="noopener">The X reply that flagged the axis</a><span>image</span></li>
         </ul>
