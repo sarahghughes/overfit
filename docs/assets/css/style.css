@@ -372,3 +372,6 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 /* ---------- case 03 slide grid ---------- */
 .slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 8px 0 0; }
 .slide-grid img { width: 100%; border: 1px solid var(--rule); }
+
+/* ---------- tall screenshots, like TikToks ---------- */
+figure img.portrait { display: block; width: 100%; max-width: 340px; height: auto; border: 1px solid var(--rule); }
