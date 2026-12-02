@@ -19,64 +19,71 @@ water   <- read.csv("water_estimates.csv")
 prompts <- read.csv("prompts.csv")
 
 old_prompts <- prompts$prompts_per_day[prompts$label == "Old usage count behind the 39M claim"]
-new_prompts <- prompts$prompts_per_day[prompts$label == "OpenAI's latest public count"]
+new_prompts <- prompts$prompts_per_day[prompts$label == "OpenAI's latest official count"]
+double_prompts <- prompts$prompts_per_day[prompts$label == "If usage has doubled since then"]
+
+viral_ml   <- water$ml_per_prompt[water$label == "Viral claim (2024 email estimate)"]
+revised_ml <- water$ml_per_prompt[water$label == "Researcher's revised total"]
+cooling_ml <- water$ml_per_prompt[water$label == "Researcher's revised cooling only"]
+
+gal <- function(ml, n) ml * n / ml_per_gallon
 
 # ---------- 1. where 39 million came from ----------
-
-viral_ml <- water$ml_per_prompt[water$label == "Viral claim (2024 email estimate)"]
-viral_gal <- viral_ml * old_prompts / ml_per_gallon
+viral_gal <- gal(viral_ml, old_prompts)
 cat(sprintf("519 mL x %s responses a day = %.1f million liters = %.1f million gallons a day\n",
             format(old_prompts, big.mark = ",", scientific = FALSE), viral_ml * old_prompts / 1e9, viral_gal / 1e6))
 
-# What per-prompt amount would 39 million gallons need at today's prompt count?
-needed_ml <- 39e6 * ml_per_gallon / new_prompts
-cat(sprintf("At 2.5 billion prompts a day, 39 million gallons would mean %.0f mL per prompt\n", needed_ml))
-
-# ---------- 2. the same math with newer numbers ----------
-
-newer <- subset(water, label != "Viral claim (2024 email estimate)")
-newer$gallons_per_day <- newer$ml_per_prompt * new_prompts / ml_per_gallon
-cat("\nWith OpenAI's latest count of 2.5 billion prompts a day:\n")
-print(newer[, c("label", "ml_per_prompt", "counts", "gallons_per_day")], row.names = FALSE, digits = 3)
+# ---------- 2. what changed, same scope (cooling + power plants) ----------
+# The viral number counted power-plant water too, so the fair comparison is the
+# researcher's revised TOTAL (15 mL), not his cooling-only number (5 mL).
+cat(sprintf("\nWater per prompt fell %.0fx (519 mL to 15 mL). Prompts a day grew %.1fx (285M to 2.5B).\n",
+            viral_ml / revised_ml, new_prompts / old_prompts))
+cat(sprintf("Updated total at OpenAI's last official count: %.1f million gallons a day\n", gal(revised_ml, new_prompts) / 1e6))
+cat(sprintf("Updated total if usage has doubled since:     %.1f million gallons a day\n", gal(revised_ml, double_prompts) / 1e6))
+cat(sprintf("For 39 million to be right at 15 mL a prompt, ChatGPT would need %.1f billion prompts a day,\n",
+            39e6 * ml_per_gallon / revised_ml / 1e9))
+cat(sprintf("about %.1f times OpenAI's last official count.\n", 39e6 * ml_per_gallon / revised_ml / new_prompts))
+cat(sprintf("\nOnly about a third of the 15 mL is on-site cooling (%.0f mL), so \"for cooling\" is mislabeled too.\n", cooling_ml))
 
 # For scale: the US uses about 322 billion gallons of water a day (USGS)
 us_daily <- 322e9
-cat(sprintf("\nEven the highest newer estimate is %.4f%% of US daily water use.\n",
-            100 * max(newer$gallons_per_day) / us_daily))
+cat(sprintf("The doubled-usage total is %.4f%% of US daily water use.\n", 100 * gal(revised_ml, double_prompts) / us_daily))
+
+# OpenAI's own 0.32 mL is printed for reference only. It's company-reported with no
+# published method, so it isn't used in the chart.
+cat(sprintf("(For reference only: OpenAI's 0.32 mL would give %.2f million gallons a day.)\n",
+            gal(water$ml_per_prompt[water$label == "OpenAI's stated figure"], new_prompts) / 1e6))
 
 # ---------- 3. chart ----------
 
-bars <- rbind(
-  data.frame(label = "What the TikTok said", gallons_per_day = viral_gal, kind = "viral"),
-  data.frame(label = c("Researcher's revised estimate\n(cooling + power plants)",
-                       "Researcher's revised estimate\n(cooling only)",
-                       "OpenAI's own figure\n(cooling only, no method published)"),
-             gallons_per_day = newer$gallons_per_day[match(c("Researcher's revised total",
-                                                             "Researcher's revised cooling only",
-                                                             "OpenAI's stated figure"), newer$label)],
-             kind = "newer")
+bars <- data.frame(
+  label = c("What the TikTok said",
+            "Updated estimate, at OpenAI's\nlast official count (2.5B prompts a day)",
+            "Updated estimate, if usage\nhas doubled since (5B prompts a day)"),
+  gallons_per_day = c(viral_gal, gal(revised_ml, new_prompts), gal(revised_ml, double_prompts)),
+  kind = c("viral", "reported", "whatif")
 )
 bars$label <- factor(bars$label, levels = rev(bars$label))
-bars$text <- ifelse(bars$gallons_per_day >= 1e6,
-                    sprintf("%.1f million", bars$gallons_per_day / 1e6),
-                    sprintf("%s", format(round(bars$gallons_per_day, -3), big.mark = ",")))
+bars$text <- sprintf("%.1f million", bars$gallons_per_day / 1e6)
 
 ink <- "#1A1A1A"; muted <- "#6B6B6B"; rule <- "#D8D6D0"; bg <- "#F7F6F3"
 font <- if ("Inter" %in% systemfonts::system_fonts()$family) "Inter" else "sans"
 
 chart <- ggplot(bars, aes(gallons_per_day / 1e6, label)) +
-  geom_col(aes(fill = kind), width = 0.6) +
+  geom_col(aes(fill = kind, colour = kind, linetype = kind), width = 0.6, linewidth = 0.9) +
   geom_text(aes(label = text), hjust = -0.1, family = font, fontface = "bold", colour = ink, size = 4.3) +
-  scale_fill_manual(values = c(viral = "#B8473B", newer = "#4A4A4A"), guide = "none") +
+  scale_fill_manual(values = c(viral = "#B8473B", reported = "#4A4A4A", whatif = "#F7F6F3"), guide = "none") +
+  scale_colour_manual(values = c(viral = "#B8473B", reported = "#4A4A4A", whatif = "#4A4A4A"), guide = "none") +
+  scale_linetype_manual(values = c(viral = "solid", reported = "solid", whatif = "22"), guide = "none") +
   scale_x_continuous(limits = c(0, 46), breaks = seq(0, 40, 10), expand = c(0, 0),
                      labels = function(x) paste0(x, "M")) +
-  labs(title = "ChatGPT's daily water use: the viral number vs. newer estimates",
-       subtitle = "Gallons per day. Newer estimates use OpenAI's latest count of 2.5 billion prompts a day.",
+  labs(title = "ChatGPT's daily water use: the viral number vs. the researcher's own update",
+       subtitle = "Gallons per day, counting both data center cooling and power plants, the same scope as the viral number.",
        x = "Million gallons per day", y = NULL,
        caption = paste(strwrap(paste(
          "The viral 39 million = 519 mL per 100-word email (Washington Post and UC Riverside, 2024) x 285 million responses a day (an old usage count).",
-         "Revised estimates from Shaolei Ren (UC Riverside), reported in The Atlantic, Aug 2026. OpenAI figure from Sam Altman, June 2025.",
-         "Prompt count from OpenAI to Axios, July 2025. Math by Sarah Hughes."), width = 150), collapse = "\n")) +
+         "Updated estimate = about 15 mL per GPT-4 prompt, Shaolei Ren (UC Riverside), as reported by Forbes (July 2026) and The Atlantic (Aug 2026).",
+         "2.5 billion prompts a day = OpenAI to Axios, July 2025, its latest official count. The dashed bar is a what-if, not a reported number. Math by Sarah Hughes."), width = 150), collapse = "\n")) +
   theme_minimal(base_family = font, base_size = 13) +
   theme(plot.background = element_rect(fill = bg, colour = NA),
         panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
@@ -89,5 +96,5 @@ chart <- ggplot(bars, aes(gallons_per_day / 1e6, label)) +
         plot.title.position = "plot", plot.caption.position = "plot",
         plot.margin = margin(16, 20, 12, 16))
 
-ggsave(file.path(out_dir, "case03_water_estimates.png"), chart, width = 11, height = 5.6, dpi = 200, bg = bg)
+ggsave(file.path(out_dir, "case03_water_estimates.png"), chart, width = 11, height = 4.8, dpi = 200, bg = bg)
 cat("\nSaved chart to", normalizePath(out_dir), "\n")
