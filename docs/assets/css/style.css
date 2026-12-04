@@ -383,3 +383,6 @@ figure img.portrait { display: block; width: 100%; max-width: 340px; height: aut
 /* ---------- case 03 flyer photos ---------- */
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .photo-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--rule); }
+
+/* ---------- results tables with text in both columns ---------- */
+.compare.results td:not(:first-child), .compare.results th:not(:first-child) { width: 45%; }
