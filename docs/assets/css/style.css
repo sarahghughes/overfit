@@ -379,3 +379,7 @@ figure img.portrait { display: block; width: 100%; max-width: 340px; height: aut
 /* ---------- about page key, match the home page highlights ---------- */
 .key-list li { display: grid; grid-template-columns: 120px 1fr; }
 .key-list li .mark { justify-self: start; font-family: var(--sans); font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: 0; text-transform: none; }
+
+/* ---------- case 03 flyer photos ---------- */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.photo-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--rule); }
