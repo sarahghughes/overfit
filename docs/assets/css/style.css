@@ -387,3 +387,6 @@ figure img.portrait { display: block; width: 100%; max-width: 340px; height: aut
 /* ---------- results tables with text in both columns ---------- */
 .compare.results td:not(:first-child), .compare.results th:not(:first-child) { width: 45%; }
 .compare.results td:first-child, .compare.results th:first-child { padding-right: 32px; }
+
+/* results tables comparing two rounds */
+.compare.results.two-rounds td:not(:first-child), .compare.results.two-rounds th:not(:first-child) { width: 32%; }
