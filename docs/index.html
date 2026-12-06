@@ -34,7 +34,7 @@
     <p class="byline">A final portfolio for DCS 105 by Sarah Hughes</p>
     <h1>Overfit</h1>
     <p class="subtitle">Case files on AI claims</p>
-    <p class="lead">Claims about AI get bent in every direction. <span class="mark hype">Hype</span> makes it sound smarter than it is, like OpenAI's chart that made a small gain look huge. <span class="mark fear">Fear</span> makes it sound scarier, like Fortune's story that ChatGPT wiped out entry-level hiring. <span class="mark backlash">Backlash</span> makes it sound worse for the planet, like the TikTok saying ChatGPT drinks 39 million gallons of water a day. I took one claim of each kind, checked it against the real data, and wrote up what I found in plain words.</p>
+    <p class="lead">Every claim on this site starts with real numbers. Then it tells a bigger story than the numbers can hold. <span class="mark hype">Hype</span> makes AI sound smarter, <span class="mark fear">Fear</span> makes it sound scarier, and <span class="mark backlash">Backlash</span> makes it sound worse for the planet. I took one claim of each kind and checked it against the real data. Every time, the honest answer was smaller than the story, but it was never zero.</p>
   </section>
 
   <section class="section">
@@ -42,10 +42,10 @@
       <div>
         <h2>So what does "overfit" mean?</h2>
         <p>In machine learning, overfitting is when a model bends so hard to hit every single data point that it stops matching what's really going on.</p>
-        <p>The claims on this site do the same thing with a story. They grab the numbers that fit and twist the line until it says what they want. AI is easy to do this with. The tech changes fast, so old numbers go stale, companies don't share much data, and almost everyone talking about it wants to push one way.</p>
+        <p>The claims on this site are the red line. They chase every dramatic point until the story says what they want. In each case I went looking for the gray line underneath. It's flatter and less exciting, but it still goes somewhere. OpenAI's models really did get better. Young workers really did lose jobs. ChatGPT really does use water. Just not the way the stories tell it.</p>
       </div>
       <figure>
-        <svg viewBox="0 0 520 280" role="img" aria-label="Chart of ten dots trending upward. A straight gray line follows the overall trend. A red wiggly line swings up and down to pass through every single dot." style="width: 100%; height: auto; display: block">
+        <svg viewBox="0 0 520 280" role="img" aria-label="Chart of ten dots trending upward. A straight gray dashed line, labeled the honest version, follows the overall trend. A red wiggly line, labeled the overfit story, swings up and down to pass through every single dot." style="width: 100%; height: auto; display: block">
           <line x1="20" y1="250" x2="510" y2="250" stroke="#D8D6D0" stroke-width="1"/>
           <line x1="20" y1="208" x2="500" y2="58" stroke="#6B6B6B" stroke-width="2" stroke-dasharray="6 6"/>
           <path d="M30,200 C55,140 60,150 80,170 S115,232 130,190 S165,108 180,140 S215,204 230,160 S265,68 280,110 S315,172 330,135 S365,48 380,85 S415,142 430,105 S465,28 480,60" fill="none" stroke="#B8473B" stroke-width="3" stroke-linecap="round"/>
@@ -61,10 +61,10 @@
             <circle cx="430" cy="105" r="6"/>
             <circle cx="480" cy="60" r="6"/>
           </g>
-          <text x="300" y="232" font-family="Inter, sans-serif" font-size="15" fill="#6B6B6B">what's really going on</text>
+          <text x="300" y="232" font-family="Inter, sans-serif" font-size="15" fill="#6B6B6B">the honest version</text>
           <text x="96" y="92" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#B8473B">the overfit story</text>
         </svg>
-        <figcaption>Same ten dots, two lines. The gray one is boring but honest. The red one technically hits every point and tells you nothing.</figcaption>
+        <figcaption>Same ten dots, two lines. The gray one is boring but honest. The red one hits every point and still gets the trend wrong.</figcaption>
       </figure>
     </div>
   </section>
@@ -77,7 +77,10 @@
         <span class="case-num"><span class="mark-num hype">01</span></span>
         <span class="case-body">
           <span class="case-kind"><span class="mark hype">Hype</span>, about what AI can do</span>
-          <span class="case-claim">OpenAI's chart made its new model look way better at fixing bugs. It's only a little better.</span>
+          <span class="case-pair">
+            <span class="case-line"><span class="pair-label">The story</span><span class="case-story">Each new OpenAI model is a big leap at fixing bugs.</span></span>
+            <span class="case-line"><span class="pair-label">The data</span><span class="case-data">It's real progress, about 2 to 8 points.</span></span>
+          </span>
           <span class="case-meta">Bull. Checked by rebuilding the chart honestly.</span>
           <span class="case-link">Read the case</span>
         </span>
@@ -91,7 +94,10 @@
         <span class="case-num"><span class="mark-num fear">02</span></span>
         <span class="case-body">
           <span class="case-kind"><span class="mark fear">Fear</span>, about AI and jobs</span>
-          <span class="case-claim">Fortune said entry-level hiring dried up after ChatGPT. Young jobs did shrink, but not the way the story says.</span>
+          <span class="case-pair">
+            <span class="case-line"><span class="pair-label">The story</span><span class="case-story">Entry-level hiring dried up after ChatGPT.</span></span>
+            <span class="case-line"><span class="pair-label">The data</span><span class="case-data">Young jobs fell about 10%, but hiring fell for everyone, and it started before ChatGPT.</span></span>
+          </span>
           <span class="case-meta">Partly true. Checked by running the numbers in R.</span>
           <span class="case-link">Read the case</span>
         </span>
@@ -105,7 +111,10 @@
         <span class="case-num"><span class="mark-num backlash">03</span></span>
         <span class="case-body">
           <span class="case-kind"><span class="mark backlash">Backlash</span>, about AI and the planet</span>
-          <span class="case-claim">A viral TikTok says ChatGPT uses 39 million gallons of water a day. It's a withdrawn estimate multiplied by a guess.</span>
+          <span class="case-pair">
+            <span class="case-line"><span class="pair-label">The story</span><span class="case-story">ChatGPT uses 39 million gallons of water a day.</span></span>
+            <span class="case-line"><span class="pair-label">The data</span><span class="case-data">More like 10 to 20 million. Smaller, but not tiny.</span></span>
+          </span>
           <span class="case-meta">Mostly bull. Checked by answering it out in public.</span>
           <span class="case-link">Read the case</span>
         </span>

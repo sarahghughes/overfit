@@ -182,6 +182,10 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
 }
 .case-kind { font-size: 16px; font-weight: 700; }
 .case-claim { font-size: 30px; line-height: 1.25; font-weight: 700; }
+.case-pair { display: flex; flex-direction: column; gap: 12px; }
+.pair-label { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.case-story { display: block; font-size: 22px; line-height: 1.3; color: var(--ink-soft); }
+.case-data { display: block; font-size: 28px; line-height: 1.25; font-weight: 700; }
 .case-meta { font-size: 16px; color: var(--ink-soft); }
 .case-link { font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -327,6 +331,8 @@ figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
   .case-row { gap: 16px; padding: 28px 0; }
   .case-num { flex-basis: 100%; font-size: 44px; }
   .case-claim { font-size: 24px; }
+  .case-story { font-size: 19px; }
+  .case-data { font-size: 23px; }
   .case-thumb { flex-basis: 100%; }
   .case-hero { padding-top: 48px; padding-bottom: 40px; }
   .case-hero h1 { font-size: 36px; }
