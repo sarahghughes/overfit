@@ -80,7 +80,8 @@ s <- s[order(s$group, s$age, s$t), ]
 
 # ---------- 3. a simple before-and-after gap ----------
 # Same windows as the thesis. "Before" = the year before ChatGPT (2021Q4 to 2022Q3).
-# "After" = 2024Q3 to 2025Q2. Change in logs, times 100, reads roughly as a percent.
+# "After" = 2024Q3 to 2025Q2. Change in logs, times 100. For drops this big the
+# actual percent is a little smaller (-27.8 is about a 24% drop, -25.1 is about 22%).
 # This is raw (no regression controls), so it won't match the thesis estimates exactly.
 
 yq <- s$year * 10 + s$quarter
