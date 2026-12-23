@@ -43,7 +43,7 @@ cd ../02-fear && Rscript hiring_rebuild.R
 cd ../03-backlash && Rscript water_math.R
 ```
 
-The first step of case 02 builds its summary file from my senior thesis data, which isn't in this repo. Without it, the script uses the saved CSVs and still makes both charts.
+The first step of case 02 builds its summary file from the data behind [my senior thesis](docs/assets/files/thesis.pdf). That data isn't in this repo. Without it, the script uses the saved CSVs and still makes both charts.
 
 ## Data
 
